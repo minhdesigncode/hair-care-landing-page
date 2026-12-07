@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glow &amp; Shine — Natural Hair Care</title>
+  <meta name="description" content="Glow & Shine natural hair care products are made with natural, plant-based ingredients and do not contain harsh chemicals or synthetic additives." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Gloock&family=Lexend:wght@200;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header (Figma 1:158) -->
+  <header class="site-header">
+    <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+      <img src="assets/icons/menu.svg" alt="" />
+    </button>
+
+    <a class="logo" href="#top">Glow &amp; Shine</a>
+
+    <div class="header-actions">
+      <a class="icon-btn cart" href="#" aria-label="Shopping bag, has items">
+        <img src="assets/icons/shopping-bag.svg" alt="" />
+        <img class="cart-dot" src="assets/icons/cart-dot.svg" alt="" />
+      </a>
+      <a class="icon-btn" href="#" aria-label="Account">
+        <img src="assets/icons/user.svg" alt="" />
+      </a>
+    </div>
+  </header>
+
+  <!-- Drawer navigation (not in Figma: hamburger open state) -->
+  <div class="drawer-backdrop" data-drawer-close hidden></div>
+  <nav class="drawer" id="site-drawer" aria-label="Main" aria-hidden="true">
+    <button class="drawer-close" type="button" aria-label="Close menu" data-drawer-close>&times;</button>
+    <ul>
+      <li><a href="#top" data-drawer-close>Home</a></li>
+      <li><a href="#origin" data-drawer-close>About Us</a></li>
+      <li><a href="#products" data-drawer-close>Product</a></li>
+      <li><a href="#" data-todo="FAQ page not designed yet" data-drawer-close>FAQ</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <!-- Hero (Figma 1:176) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <img src="assets/images/hero.png" alt="Glow & Shine shampoo and serum bottles on soil with fresh green plants" />
+      </div>
+      <div class="hero__panel">
+        <div class="hero__deco hero__deco--top" aria-hidden="true"><img src="assets/images/deco-leaf-top.png" alt="" /></div>
+        <div class="hero__content">
+          <h1 id="hero-title" class="hero__title">Enhance Your Natural Hair with Our Premium Products</h1>
+          <p class="hero__lead">Glow &amp; Shine natural hair care products are made with natural, plant-based ingredients and do not contain harsh chemicals or synthetic additives.</p>
+          <a class="pill-btn pill-btn--solid" href="#products">
+            <span>Shop Now</span>
+            <img src="assets/icons/arrow-right-dark.svg" alt="" />
+          </a>
+        </div>
+        <div class="hero__deco hero__deco--bottom" aria-hidden="true"><img src="assets/images/deco-leaf-bottom.png" alt="" /></div>
+      </div>
+    </section>
+
+    <!-- Products / Why our products (Figma 1:200 + 1:196) -->
+    <section class="products" id="products" aria-labelledby="products-title">
+      <h2 id="products-title" class="products__title">Products</h2>
+      <div class="why">
+        <div class="why__tab"><span>Why Our Products</span></div>
+        <div class="why__media">
+          <img src="assets/images/why-our-products.png" alt="Close-up of a woman with soft, healthy auburn hair" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature rows (Figma 1:190 → 1:193 → 1:201) -->
+    <div class="features">
+      <section class="feature">
+        <div class="feature__media">
+          <img src="assets/images/ingredients.png" alt="Natural ingredients: ginger, turmeric, star anise, cloves and lemongrass" />
+        </div>
+        <h2 class="feature__text">Enhance Your Natural Beauty with Our High-Quality Products</h2>
+      </section>
+
+      <section class="feature feature--reverse">
+        <div class="feature__media">
+          <img src="assets/images/serum-orange.png" alt="Glow & Shine scalp serum bottle with orange slices and cloves" />
+        </div>
+        <h2 class="feature__text">Unlock Your True Beauty with Our Wide Range of Products and Services.</h2>
+      </section>
+
+      <section class="feature">
+        <div class="feature__media">
+          <img src="assets/images/eco-bottles.png" alt="Close-up of Glow & Shine pump bottles" />
+        </div>
+        <h2 class="feature__text">Environment-friendly containers and materials.</h2>
+      </section>
+    </div>
+
+    <!-- Our Origin (Figma 1:211) -->
+    <section class="origin" id="origin" aria-labelledby="origin-title">
+      <div class="origin__bg" aria-hidden="true">
+        <img src="assets/images/our-origin.png" alt="" />
+      </div>
+      <div class="container origin__content">
+        <h2 id="origin-title" class="origin__title">Our Origin</h2>
+        <a class="pill-btn pill-btn--outline" href="#">
+          <span>Explore More</span>
+          <img src="assets/icons/arrow-right-light.svg" alt="" />
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Figma 1:204) -->
+  <footer class="site-footer">
+    <a class="logo logo--sm" href="#top">Glow &amp; Shine</a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#origin">About Us</a></li>
+        <li><a href="#products">Product</a></li>
+        <li><a href="#" data-todo="FAQ page not designed yet">FAQ</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

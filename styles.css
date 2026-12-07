@@ -1,0 +1,319 @@
+/* ==========================================================================
+   Glow & Shine — Hair Care landing page
+   Source: Figma "Hair Care Product - Landing Page", frame landingPage (1:157), 1520px wide.
+   Font substitutions (licensing): Dahlia → Gloock, Mitera → Cormorant Garamond Light.
+   ========================================================================== */
+
+:root {
+  /* Colors (from Figma) */
+  --c-green: #126b42;
+  --c-cream: #fff8e7;
+  --c-white: #ffffff;
+  --c-black: #000000;
+  --c-overlay: rgba(0, 0, 0, 0.4);
+
+  /* Type */
+  --f-display: "Gloock", "Times New Roman", serif;          /* Dahlia substitute */
+  --f-logo: "Cormorant Garamond", "Times New Roman", serif; /* Mitera substitute */
+  --f-body: "Lexend", system-ui, sans-serif;
+
+  /* Layout */
+  --container: 1292px;
+  --gutter: clamp(20px, 4vw, 60px);  /* header/footer side padding = 60px on desktop */
+  --section-gap: clamp(48px, 5.8vw, 88px); /* gap between feature rows (Figma 88px) */
+  --block-gap: clamp(64px, 8.4vw, 128px);  /* gap around feature group (Figma 128px) */
+
+  --header-h: 80px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--c-cream);
+  color: var(--c-green);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: none; }
+h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+:focus-visible { outline: 2px solid var(--c-green); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: 16px; top: -48px; z-index: 100;
+  padding: 8px 16px; background: var(--c-green); color: var(--c-white);
+}
+.skip-link:focus { top: 16px; }
+
+.container {
+  width: min(var(--container), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* ---------- Header (1:158) ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  height: var(--header-h);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding-inline: var(--gutter);
+  background: var(--c-white);
+}
+
+.logo {
+  font-family: var(--f-logo);
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--c-green);
+  white-space: nowrap;
+}
+
+.icon-btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; padding: 0; border: 0; background: none; cursor: pointer;
+}
+
+.menu-toggle { justify-self: start; width: 63px; justify-content: flex-start; }
+.menu-toggle img { height: 40px; width: auto; }
+
+.header-actions { justify-self: end; display: flex; gap: 32px; }
+.header-actions .icon-btn { width: 40px; }
+.header-actions .icon-btn > img:first-child { width: 40px; height: 40px; }
+.cart-dot { position: absolute; left: 32px; top: -1px; width: 8px; height: 8px; }
+
+/* ---------- Drawer (hamburger open state — not in Figma) ---------- */
+.drawer {
+  position: fixed; inset: 0 auto 0 0; z-index: 40;
+  width: min(380px, 86vw);
+  padding: 96px var(--gutter) 40px;
+  background: var(--c-cream);
+  transform: translateX(-100%);
+  transition: transform .35s ease;
+  visibility: hidden;
+}
+.drawer.is-open { transform: none; visibility: visible; }
+.drawer ul { display: grid; gap: 28px; }
+.drawer a { font-family: var(--f-display); font-size: 32px; }
+.drawer a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.drawer-close {
+  position: absolute; top: 20px; left: var(--gutter);
+  width: 40px; height: 40px; border: 0; background: none; cursor: pointer;
+  font-size: 40px; line-height: 1; color: var(--c-green);
+}
+.drawer-backdrop {
+  position: fixed; inset: 0; z-index: 30; background: var(--c-overlay);
+}
+@media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
+
+/* ---------- Pill buttons (1:184, 1:214) ---------- */
+.pill-btn {
+  position: relative;
+  display: inline-flex; align-items: flex-end; justify-content: center; gap: 6px;
+  width: 244px; height: 70px; padding-top: 22px;
+  font-family: var(--f-display);
+  font-size: 22px; line-height: 26px;
+  background-repeat: no-repeat; background-size: 100% 100%;
+  transition: transform .2s ease, filter .2s ease;
+}
+.pill-btn span { line-height: 26px; }
+.pill-btn img { width: 24px; height: 24px; margin-bottom: 1px; }
+.pill-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.pill-btn--solid { color: var(--c-black); background-image: url("assets/icons/pill-solid.svg"); }
+.pill-btn--outline { color: var(--c-white); background-image: url("assets/icons/pill-outline.svg"); }
+.pill-btn--solid:focus-visible { outline-color: var(--c-white); }
+.pill-btn--outline:focus-visible { outline-color: var(--c-white); }
+
+/* ---------- Hero (1:176) — desktop keeps Figma ratio 1520×722, split 941 / 579 ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 941fr 579fr;
+  aspect-ratio: 1520 / 722;
+}
+
+.hero__media { position: relative; overflow: hidden; }
+.hero__media img {
+  /* Figma crop: w 116.42%, left -8.21%, top 0 */
+  position: absolute; top: 0; left: -8.21%; width: 116.42%; height: auto;
+}
+
+.hero__panel { position: relative; overflow: hidden; background: var(--c-green); color: var(--c-white); }
+
+.hero__deco { position: absolute; overflow: hidden; pointer-events: none; }
+.hero__deco img { position: absolute; }
+.hero__deco--top { left: 0; top: 13.02%; width: 39.9%; height: 31.16%; filter: blur(20px); }
+.hero__deco--top img { width: 264.94%; height: 181.33%; left: -158.87%; top: -41.78%; }
+.hero__deco--bottom { left: 75.13%; top: 84.76%; width: 16.06%; height: 9.28%; filter: blur(10px); }
+.hero__deco--bottom img { width: 453.37%; height: 944.78%; left: -0.34%; top: -561.19%; }
+
+.hero__content {
+  position: absolute; z-index: 1;
+  left: 8.81%;   /* 51 / 579 */
+  top: 21.19%;   /* 153 / 722 */
+  width: 82.38%; /* 477 / 579 */
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.hero__title {
+  max-width: 95.2%; /* 454 / 477 */
+  font-family: var(--f-display); font-weight: 400;
+  font-size: min(3.16vw, 48px); line-height: 1.2;
+}
+.hero__lead {
+  margin-top: 16px;
+  font-weight: 200;
+  font-size: clamp(16px, 1.316vw, 20px); line-height: 1.65; /* 33 / 20 */
+}
+.hero .pill-btn { margin-top: clamp(32px, 3.7vw, 56px); }
+
+/* ---------- Products (1:200) + Why our products (1:196) ---------- */
+.products {
+  padding-top: clamp(24px, 2.2vw, 34px);  /* Figma: heading top 835 − hero bottom 802 */
+}
+.products__title {
+  position: relative; z-index: 2;
+  text-align: center;
+  font-family: var(--f-display); font-weight: 400;
+  font-size: min(7.4vw, 112.5px); line-height: 1.2;
+  /* heading overlaps the image by 41/135 of its height, as in Figma */
+  margin-bottom: -0.36em;
+}
+
+.why {
+  position: relative;
+  width: min(1191px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  aspect-ratio: 1191 / 623;
+}
+.why__tab {
+  position: absolute; left: 0; top: 0;
+  width: 10.75%;  /* 128 / 1191 */
+  height: 74.8%;  /* 466 / 623 */
+  display: flex; align-items: center; justify-content: center;
+  background: var(--c-green); color: var(--c-white);
+}
+.why__tab span {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-family: var(--f-display);
+  font-size: min(3.6vw, 54.6px); line-height: 1.2; white-space: nowrap;
+}
+.why__media {
+  position: absolute; top: 0; bottom: 0;
+  left: 9.99%;  /* 119 / 1191 — overlaps the tab by 9px, as in Figma */
+  right: 0;
+  overflow: hidden;
+}
+.why__media img {
+  /* Figma crop: w 114.11%, h 301.48%, left 0.35%, top -13.11% */
+  position: absolute; left: 0.35%; top: -13.11%; width: 114.11%; height: 301.48%;
+}
+
+/* ---------- Feature rows (1:190, 1:193, 1:201) — normalised to one 1292px container ---------- */
+.features {
+  display: grid; gap: var(--section-gap);
+  width: min(var(--container), 100% - 2 * var(--gutter));
+  margin: var(--block-gap) auto;
+}
+.feature {
+  display: grid; align-items: center;
+  grid-template-columns: 603fr 649fr; gap: clamp(24px, 2.6vw, 40px);
+}
+.feature--reverse { grid-template-columns: 649fr 603fr; }
+.feature--reverse .feature__media { order: 2; }
+
+.feature__media { aspect-ratio: 603 / 488; overflow: hidden; }
+.feature__media img { width: 100%; height: 100%; object-fit: cover; }
+
+.feature__text {
+  font-family: var(--f-display); font-weight: 400;
+  font-size: clamp(30px, 3.68vw, 56px); line-height: 1.2;
+}
+
+/* ---------- Our Origin (1:211) ---------- */
+.origin {
+  position: relative; overflow: hidden;
+  aspect-ratio: 1520 / 795;
+  display: flex; align-items: center;
+}
+.origin__bg { position: absolute; inset: 0; }
+.origin__bg img {
+  /* Figma crop: w 128.41%, h 163.69%, left -1.74%, top -20.89% */
+  position: absolute; left: -1.74%; top: -20.89%; width: 128.41%; height: 163.69%;
+}
+.origin__bg::after { content: ""; position: absolute; inset: 0; background: var(--c-overlay); }
+
+.origin__content { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(24px, 2.9vw, 44px); }
+.origin__title {
+  font-family: var(--f-display); font-weight: 400;
+  font-size: min(8.42vw, 128px); line-height: 1.05; white-space: nowrap;
+  color: var(--c-green);
+}
+
+/* ---------- Footer (1:204) ---------- */
+.site-footer {
+  min-height: 107px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  padding: 24px var(--gutter);
+  background: var(--c-white);
+}
+.logo--sm { font-size: 16px; font-weight: 400; }
+.site-footer ul { display: flex; gap: clamp(24px, 4.7vw, 72px); flex-wrap: wrap; }
+.site-footer a { font-family: var(--f-display); font-size: 20px; line-height: 24px; }
+.site-footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ==========================================================================
+   Tablet & mobile (not in Figma — proposed)
+   ========================================================================== */
+
+/* Hero stacks below 1100px: the green panel can no longer hold the 3-line heading at its ratio */
+@media (max-width: 1099px) {
+  .hero { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .hero__media { aspect-ratio: 941 / 722; }
+  .hero__content {
+    position: relative; left: auto; top: auto; width: auto;
+    padding: clamp(48px, 8vw, 72px) var(--gutter);
+    max-width: 560px;
+  }
+  .hero__title { max-width: none; font-size: clamp(32px, 5vw, 44px); }
+  .hero__deco--top { top: 6%; height: 40%; }
+}
+
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }
+  .logo { font-size: 24px; }
+  .header-actions { gap: 16px; }
+  .menu-toggle { width: 48px; }
+  .menu-toggle img { height: 32px; }
+  .header-actions .icon-btn { width: 32px; }
+  .header-actions .icon-btn > img:first-child { width: 32px; height: 32px; }
+  .cart-dot { left: 25px; }
+
+  .pill-btn { width: 200px; height: 58px; padding-top: 16px; font-size: 19px; }
+
+  .products__title { font-size: clamp(56px, 16vw, 80px); }
+
+  /* Vertical tab becomes a horizontal label above the image */
+  .why { aspect-ratio: auto; display: flex; flex-direction: column; }
+  .why__tab { position: static; width: auto; height: auto; padding: 14px 20px; justify-content: flex-start; }
+  .why__tab span { writing-mode: horizontal-tb; transform: none; font-size: 28px; }
+  .why__media { position: relative; left: auto; aspect-ratio: 1072 / 623; }
+
+  /* Feature rows: always image first, then text */
+  .feature,
+  .feature--reverse { grid-template-columns: 1fr; gap: 20px; }
+  .feature--reverse .feature__media { order: 0; }
+
+  .origin { aspect-ratio: auto; min-height: 520px; }
+  .origin__bg img { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
+  .origin__title { font-size: clamp(56px, 17vw, 80px); }
+
+  .site-footer { flex-direction: column; align-items: flex-start; }
+}
