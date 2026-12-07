@@ -13,6 +13,8 @@
 @font-face { font-family: "Dahlia"; src: url("assets/fonts/dahlia-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Lexend"; src: url("assets/fonts/lexend-200.woff2") format("woff2"); font-weight: 200; font-display: swap; }
 @font-face { font-family: "Lexend"; src: url("assets/fonts/lexend-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lexend"; src: url("assets/fonts/lexend-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Lexend"; src: url("assets/fonts/lexend-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 
 :root {
   /* Colors (from Figma) */
@@ -270,6 +272,69 @@ a { color: inherit; text-decoration: none; }
 .site-footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ==========================================================================
+   Products page (Figma frame "Products" 1:219)
+   ========================================================================== */
+.shop {
+  --slide-start: max(var(--gutter), 12.66vw); /* active slide's left edge: 192.5 / 1520 */
+  padding: 48px 0 72px;                        /* title 48px under header, 72px above footer */
+}
+.shop__title {
+  padding-inline: var(--gutter);               /* x = 60, aligned with the hamburger */
+  font-family: var(--f-display); font-weight: 500;
+  font-size: min(7.4vw, 112.5px); line-height: 1.2;
+  margin-bottom: clamp(32px, 5.1vw, 78px);
+}
+
+.carousel { position: relative; }
+.carousel__track {
+  display: flex; gap: 100px; align-items: center;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--slide-start);
+  padding-inline: var(--slide-start) calc(100vw - var(--slide-start) - 600px);
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-user-select: none; user-select: none;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track:focus-visible { outline-offset: -4px; }
+.carousel__track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+.carousel__track img { -webkit-user-drag: none; }
+
+.product {
+  flex: none;
+  display: flex; align-items: center; gap: 33px;
+  scroll-snap-align: start;
+}
+.product__media { flex: none; width: 600px; aspect-ratio: 1; overflow: hidden; background: #e7e0cd; }
+.product__media img { width: 100%; height: 100%; object-fit: cover; }
+.product__placeholder {
+  width: 100%; height: 100%; display: grid; place-items: center;
+  background: repeating-linear-gradient(45deg, #ece5d2 0 14px, #e4dcc6 14px 28px);
+  color: rgba(18, 107, 66, .5); font-size: 14px; letter-spacing: .12em; text-transform: uppercase;
+}
+
+.product__info { display: flex; flex-direction: column; align-items: flex-start; gap: 80px; }
+.product__heading { display: flex; flex-direction: column; gap: 28px; }
+.product__name {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 48px; line-height: 1.2; white-space: nowrap;
+}
+.product__meta { display: flex; flex-direction: column; gap: 16px; color: var(--c-black); }
+.product__type { font-weight: 600; font-size: 32px; line-height: 1.25; white-space: nowrap; }
+.product__size,
+.product__price { font-weight: 500; font-size: 16px; line-height: 1.25; color: var(--c-black); }
+.product__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+
+@media (max-width: 1199px) {
+  .carousel__track { gap: 64px; padding-inline-end: calc(100vw - var(--slide-start) - 40vw); }
+  .product__media { width: 40vw; }
+  .product__info { gap: 48px; }
+  .product__name { font-size: clamp(26px, 3.2vw, 48px); }
+  .product__type { font-size: clamp(20px, 2.4vw, 32px); }
+}
+
+/* ==========================================================================
    Tablet & mobile (not in Figma — proposed)
    ========================================================================== */
 
@@ -315,4 +380,17 @@ a { color: inherit; text-decoration: none; }
   .origin__title { font-size: clamp(56px, 17vw, 80px); }
 
   .site-footer { flex-direction: column; align-items: flex-start; }
+
+  /* Products page: stacked slide, next one peeks in */
+  .shop { padding-top: 32px; --slide-start: var(--gutter); }
+  .shop__title { font-size: clamp(56px, 16vw, 80px); }
+  .carousel__track { gap: 20px; align-items: flex-start; padding-inline-end: var(--gutter); }
+  .product { width: calc(100vw - 2 * var(--slide-start) - 24px); flex-direction: column; align-items: flex-start; gap: 24px; }
+  .product__media { width: 100%; }
+  .product__info { gap: 28px; }
+  .product__heading { gap: 16px; }
+  .product__name, .product__type { white-space: normal; }
+  .product__name { font-size: 28px; }
+  .product__type { font-size: 20px; }
+  .product__meta { gap: 8px; }
 }

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products — Glow &amp; Shine</title>
+  <meta name="description" content="Browse Glow & Shine botanical hair care: scalp serum shampoo & treatment, in-shower hair serum and multi oil." />
+  <link rel="preload" href="assets/fonts/dahlia-bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top" class="page-products">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header (Figma 1:266) — same as landing page -->
+  <header class="site-header">
+    <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+      <img src="assets/icons/menu.svg" alt="" />
+    </button>
+
+    <a class="logo" href="index.html">Glow &amp; Shine</a>
+
+    <div class="header-actions">
+      <a class="icon-btn cart" href="#" aria-label="Shopping bag, has items">
+        <img src="assets/icons/shopping-bag.svg" alt="" />
+        <img class="cart-dot" src="assets/icons/cart-dot.svg" alt="" />
+      </a>
+      <a class="icon-btn" href="#" aria-label="Account">
+        <img src="assets/icons/user.svg" alt="" />
+      </a>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" data-drawer-close hidden></div>
+  <nav class="drawer" id="site-drawer" aria-label="Main" aria-hidden="true">
+    <button class="drawer-close" type="button" aria-label="Close menu" data-drawer-close>&times;</button>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#origin">About Us</a></li>
+      <li><a href="products.html" aria-current="page" data-drawer-close>Product</a></li>
+      <li><a href="#" data-todo="FAQ page not designed yet" data-drawer-close>FAQ</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="shop">
+    <!-- Title (Figma 1:284) -->
+    <h1 class="shop__title">Products</h1>
+
+    <!-- Horizontal product carousel (Figma 1:220) -->
+    <section class="carousel" aria-roledescription="carousel" aria-label="Products">
+      <div class="carousel__track" tabindex="0" data-start="1" aria-live="polite">
+
+        <!-- Product 1 (1:221) -->
+        <article class="product" aria-roledescription="slide" aria-label="1 of 3">
+          <div class="product__media">
+            <!-- TODO: real Figma export for "Image - P1" (1:222) -->
+            <div class="product__placeholder" role="img" aria-label="In Shower Hair Serum bottle (image coming soon)"><span>Image P1</span></div>
+          </div>
+          <div class="product__info">
+            <div class="product__heading">
+              <h2 class="product__name">IN SHOWER HAIR SERUM</h2>
+              <div class="product__meta">
+                <p class="product__type">Botanical in Shower Hair Serum</p>
+                <p class="product__size">80ml</p>
+              </div>
+            </div>
+            <div class="product__cta">
+              <p class="product__price">each $89 (tax included)</p>
+              <a class="pill-btn pill-btn--solid" href="#" data-todo="Cart flow not designed yet">
+                <span>Buy Now</span>
+                <img src="assets/icons/arrow-right-dark.svg" alt="" />
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2 (1:236) -->
+        <article class="product" aria-roledescription="slide" aria-label="2 of 3">
+          <div class="product__media">
+            <img src="assets/images/product-scalp-serum.webp" alt="Botanical Scalp Serum shampoo and treatment bottles on soil with star anise and ginger" />
+          </div>
+          <div class="product__info">
+            <div class="product__heading">
+              <h2 class="product__name">BOTANICAL SCALP SERUM</h2>
+              <div class="product__meta">
+                <p class="product__type">SHAMPOO / TREATMENT</p>
+                <p class="product__size">490mL/490g</p>
+              </div>
+            </div>
+            <div class="product__cta">
+              <p class="product__price">each $99 (tax included)</p>
+              <a class="pill-btn pill-btn--solid" href="#" data-todo="Cart flow not designed yet">
+                <span>Buy Now</span>
+                <img src="assets/icons/arrow-right-dark.svg" alt="" />
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3 (1:251) -->
+        <article class="product" aria-roledescription="slide" aria-label="3 of 3">
+          <div class="product__media">
+            <!-- TODO: real Figma export for "Image - P3" (1:252) -->
+            <div class="product__placeholder" role="img" aria-label="Botanical Multi Oil bottle (image coming soon)"><span>Image P3</span></div>
+          </div>
+          <div class="product__info">
+            <div class="product__heading">
+              <h2 class="product__name">BOTANICAL MULTI OIL</h2>
+              <div class="product__meta">
+                <p class="product__type">Botanical Multi Oil</p>
+                <p class="product__size">60ml</p>
+              </div>
+            </div>
+            <div class="product__cta">
+              <p class="product__price">each $89 (tax included)</p>
+              <a class="pill-btn pill-btn--solid" href="#" data-todo="Cart flow not designed yet">
+                <span>Buy Now</span>
+                <img src="assets/icons/arrow-right-dark.svg" alt="" />
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Figma 1:277) -->
+  <footer class="site-footer">
+    <a class="logo logo--sm" href="index.html">Glow &amp; Shine</a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#origin">About Us</a></li>
+        <li><a href="products.html" aria-current="page">Product</a></li>
+        <li><a href="#" data-todo="FAQ page not designed yet">FAQ</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="carousel.js"></script>
+</body>
+</html>
