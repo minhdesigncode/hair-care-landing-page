@@ -1,8 +1,18 @@
 /* ==========================================================================
    Glow & Shine — Hair Care landing page
    Source: Figma "Hair Care Product - Landing Page", frame landingPage (1:157), 1520px wide.
-   Font substitutions (licensing): Dahlia → Gloock, Mitera → Cormorant Garamond Light.
+   Fonts: Mitera + Dahlia self-hosted (files supplied by Minh), Lexend (OFL) — all as in Figma.
    ========================================================================== */
+
+@font-face {
+  font-family: "Mitera";
+  src: url("assets/fonts/mitera-regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face { font-family: "Dahlia"; src: url("assets/fonts/dahlia-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Dahlia"; src: url("assets/fonts/dahlia-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Lexend"; src: url("assets/fonts/lexend-200.woff2") format("woff2"); font-weight: 200; font-display: swap; }
+@font-face { font-family: "Lexend"; src: url("assets/fonts/lexend-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 :root {
   /* Colors (from Figma) */
@@ -13,8 +23,8 @@
   --c-overlay: rgba(0, 0, 0, 0.4);
 
   /* Type */
-  --f-display: "Gloock", "Times New Roman", serif;          /* Dahlia substitute */
-  --f-logo: "Cormorant Garamond", "Times New Roman", serif; /* Mitera substitute */
+  --f-display: "Dahlia", "Times New Roman", serif;
+  --f-logo: "Mitera", "Times New Roman", serif;
   --f-body: "Lexend", system-ui, sans-serif;
 
   /* Layout */
@@ -70,7 +80,7 @@ a { color: inherit; text-decoration: none; }
 
 .logo {
   font-family: var(--f-logo);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 28px;
   line-height: 1;
   color: var(--c-green);
@@ -103,7 +113,7 @@ a { color: inherit; text-decoration: none; }
 }
 .drawer.is-open { transform: none; visibility: visible; }
 .drawer ul { display: grid; gap: 28px; }
-.drawer a { font-family: var(--f-display); font-size: 32px; }
+.drawer a { font-family: var(--f-display); font-weight: 500; font-size: 32px; }
 .drawer a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .drawer-close {
   position: absolute; top: 20px; left: var(--gutter);
@@ -118,9 +128,9 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Pill buttons (1:184, 1:214) ---------- */
 .pill-btn {
   position: relative;
-  display: inline-flex; align-items: flex-end; justify-content: center; gap: 6px;
-  width: 244px; height: 70px; padding-top: 22px;
-  font-family: var(--f-display);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 244px; height: 70px;
+  font-family: var(--f-display); font-weight: 700;
   font-size: 22px; line-height: 26px;
   background-repeat: no-repeat; background-size: 100% 100%;
   transition: transform .2s ease, filter .2s ease;
@@ -141,19 +151,15 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero__media { position: relative; overflow: hidden; }
-.hero__media img {
-  /* Figma crop: w 116.42%, left -8.21%, top 0 */
-  position: absolute; top: 0; left: -8.21%; width: 116.42%; height: auto;
-}
+.hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .hero__panel { position: relative; overflow: hidden; background: var(--c-green); color: var(--c-white); }
 
-.hero__deco { position: absolute; overflow: hidden; pointer-events: none; }
-.hero__deco img { position: absolute; }
-.hero__deco--top { left: 0; top: 13.02%; width: 39.9%; height: 31.16%; filter: blur(20px); }
-.hero__deco--top img { width: 264.94%; height: 181.33%; left: -158.87%; top: -41.78%; }
-.hero__deco--bottom { left: 75.13%; top: 84.76%; width: 16.06%; height: 9.28%; filter: blur(10px); }
-.hero__deco--bottom img { width: 453.37%; height: 944.78%; left: -0.34%; top: -561.19%; }
+/* Decorative blurred leaves: Figma renders incl. blur bleed (box grown by the blur radius) */
+.hero__deco { position: absolute; pointer-events: none; }
+.hero__deco img { width: 100%; height: 100%; }
+.hero__deco--top { left: -3.45%; top: 7.48%; width: 46.8%; height: 42.24%; }     /* 271×305 at (-20, 54) */
+.hero__deco--bottom { left: 71.68%; top: 82.0%; width: 22.97%; height: 14.82%; } /* 133×107 at (415, 592) */
 
 .hero__content {
   position: absolute; z-index: 1;
@@ -164,7 +170,7 @@ a { color: inherit; text-decoration: none; }
 }
 .hero__title {
   max-width: 95.2%; /* 454 / 477 */
-  font-family: var(--f-display); font-weight: 400;
+  font-family: var(--f-display); font-weight: 700;
   font-size: min(3.16vw, 48px); line-height: 1.2;
 }
 .hero__lead {
@@ -181,7 +187,7 @@ a { color: inherit; text-decoration: none; }
 .products__title {
   position: relative; z-index: 2;
   text-align: center;
-  font-family: var(--f-display); font-weight: 400;
+  font-family: var(--f-display); font-weight: 500;
   font-size: min(7.4vw, 112.5px); line-height: 1.2;
   /* heading overlaps the image by 41/135 of its height, as in Figma */
   margin-bottom: -0.36em;
@@ -202,7 +208,7 @@ a { color: inherit; text-decoration: none; }
 }
 .why__tab span {
   writing-mode: vertical-rl; transform: rotate(180deg);
-  font-family: var(--f-display);
+  font-family: var(--f-display); font-weight: 500;
   font-size: min(3.6vw, 54.6px); line-height: 1.2; white-space: nowrap;
 }
 .why__media {
@@ -211,10 +217,7 @@ a { color: inherit; text-decoration: none; }
   right: 0;
   overflow: hidden;
 }
-.why__media img {
-  /* Figma crop: w 114.11%, h 301.48%, left 0.35%, top -13.11% */
-  position: absolute; left: 0.35%; top: -13.11%; width: 114.11%; height: 301.48%;
-}
+.why__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Feature rows (1:190, 1:193, 1:201) — normalised to one 1292px container ---------- */
 .features {
@@ -233,7 +236,7 @@ a { color: inherit; text-decoration: none; }
 .feature__media img { width: 100%; height: 100%; object-fit: cover; }
 
 .feature__text {
-  font-family: var(--f-display); font-weight: 400;
+  font-family: var(--f-display); font-weight: 500;
   font-size: clamp(30px, 3.68vw, 56px); line-height: 1.2;
 }
 
@@ -244,15 +247,12 @@ a { color: inherit; text-decoration: none; }
   display: flex; align-items: center;
 }
 .origin__bg { position: absolute; inset: 0; }
-.origin__bg img {
-  /* Figma crop: w 128.41%, h 163.69%, left -1.74%, top -20.89% */
-  position: absolute; left: -1.74%; top: -20.89%; width: 128.41%; height: 163.69%;
-}
-.origin__bg::after { content: ""; position: absolute; inset: 0; background: var(--c-overlay); }
+/* Image already includes the 40% black overlay from Figma */
+.origin__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
 
 .origin__content { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(24px, 2.9vw, 44px); }
 .origin__title {
-  font-family: var(--f-display); font-weight: 400;
+  font-family: var(--f-display); font-weight: 500;
   font-size: min(8.42vw, 128px); line-height: 1.05; white-space: nowrap;
   color: var(--c-green);
 }
@@ -266,7 +266,7 @@ a { color: inherit; text-decoration: none; }
 }
 .logo--sm { font-size: 16px; font-weight: 400; }
 .site-footer ul { display: flex; gap: clamp(24px, 4.7vw, 72px); flex-wrap: wrap; }
-.site-footer a { font-family: var(--f-display); font-size: 20px; line-height: 24px; }
+.site-footer nav a { font-family: var(--f-display); font-weight: 500; font-size: 20px; line-height: 24px; }
 .site-footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ==========================================================================
@@ -283,22 +283,21 @@ a { color: inherit; text-decoration: none; }
     max-width: 560px;
   }
   .hero__title { max-width: none; font-size: clamp(32px, 5vw, 44px); }
-  .hero__deco--top { top: 6%; height: 40%; }
 }
 
 @media (max-width: 767px) {
   :root { --header-h: 64px; }
-  .logo { font-size: 24px; }
-  .header-actions { gap: 16px; }
-  .menu-toggle { width: 48px; }
-  .menu-toggle img { height: 32px; }
+  .logo { font-size: 21px; }
+  .header-actions { gap: 12px; }
+  .menu-toggle { width: 40px; }
+  .menu-toggle img { height: 26px; }
   .header-actions .icon-btn { width: 32px; }
   .header-actions .icon-btn > img:first-child { width: 32px; height: 32px; }
   .cart-dot { left: 25px; }
 
-  .pill-btn { width: 200px; height: 58px; padding-top: 16px; font-size: 19px; }
+  .pill-btn { width: 200px; height: 58px; font-size: 19px; }
 
-  .products__title { font-size: clamp(56px, 16vw, 80px); }
+  .products__title { font-size: clamp(56px, 16vw, 80px); margin-bottom: 8px; }
 
   /* Vertical tab becomes a horizontal label above the image */
   .why { aspect-ratio: auto; display: flex; flex-direction: column; }
@@ -312,7 +311,7 @@ a { color: inherit; text-decoration: none; }
   .feature--reverse .feature__media { order: 0; }
 
   .origin { aspect-ratio: auto; min-height: 520px; }
-  .origin__bg img { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
+  .origin__bg img { object-position: 35% 30%; }
   .origin__title { font-size: clamp(56px, 17vw, 80px); }
 
   .site-footer { flex-direction: column; align-items: flex-start; }
